@@ -18,7 +18,7 @@ Di Google Colab: unggah notebook dan `kidney_disease.csv`, lalu Run all.
 ## 2. Menjalankan web di komputer
 
     cd web
-    py server.py
+    py lokal.py
 
 Buka http://localhost:8000. Jangan membuka `index.html` langsung (klik dua kali).
 
@@ -28,7 +28,7 @@ Buka http://localhost:8000. Jangan membuka `index.html` langsung (klik dua kali)
 3. **Root Directory: `web`** (wajib). Framework Preset: **Other**. Build Command dikosongkan.
 4. Deploy, lalu coba tombol "Pasien A" dan "Prediksi sekarang".
 
-File yang dibutuhkan Vercel sudah ada: `vercel.json`, `requirements.txt`, `api/predict.py`, `api/model.json`.
+File yang dibutuhkan Vercel sudah ada: `vercel.json`, `api/predict.py`, `api/model.json`.
 
 ## Catatan
 - API menghitung Gaussian Naive Bayes dari parameter model di `model.json`, jadi server tidak memerlukan scikit-learn.

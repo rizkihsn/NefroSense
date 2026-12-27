@@ -1,0 +1,1 @@
+# Tidak ada dependensi: api/predict.py hanya memakai pustaka bawaan Python.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NefroSense | Prediksi Penyakit Ginjal Kronis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#hero"><i></i><i></i><i></i><span>NefroSense</span></a>
+  <nav>
+    <a href="#metode">Metode</a><a href="#kenalan">Tentang</a><a href="#data">Data</a><a href="#prediksi">Prediksi</a>
+    <a class="pill green" href="#prediksi">Coba Prediksi</a>
+  </nav>
+</header>
+
+<main>
+<section id="hero" class="scene">
+  <h1 class="reveal">Kenali sinyal<br>ginjal Anda.</h1>
+  <div class="side reveal">
+    <a class="pill ghost" href="#prediksi">TANYA NEFROSENSE</a>
+    <p>Masukkan hasil laboratorium, lalu lihat peluang penyakit ginjal kronis menurut Gaussian Naive Bayes.</p>
+  </div>
+</section>
+
+<section id="metode" class="scene">
+  <div class="left big reveal">
+    <h2>Dari angka lab<br>menjadi peluang.</h2>
+    <ol>
+      <li><b>Bersihkan</b> nilai kosong diisi median dan modus data latih.</li>
+      <li><b>Ubah</b> teks dengan Label Encoding, angka dengan Standard Scaling.</li>
+      <li><b>Hitung</b> peluang tiap kelas dengan Teorema Bayes.</li>
+    </ol>
+    <p class="formula">P(kelas | data) ∝ P(kelas) × Π P(fitur | kelas)</p>
+  </div>
+</section>
+
+<section id="kenalan" class="scene">
+  <div class="right reveal">
+    <h2>Memperkenalkan<br>NefroSense.</h2>
+    <p>Simulasi penapisan ginjal untuk tugas Pembelajaran Mesin. Dilatih dari 320 data pasien dan diuji pada 80 data yang belum pernah dilihat model.</p>
+  </div>
+</section>
+
+<section id="awan" class="scene center">
+  <h2 class="huge reveal">24 sinyal.<br>Satu jawaban.</h2>
+</section>
+
+<section id="cerita" class="scene">
+  <div class="left reveal">
+    <h2>Yang paling<br>berbicara.</h2>
+    <p>Jika dipakai sendirian, hemoglobin, PCV, dan jumlah sel darah merah jauh lebih kuat membedakan kelas daripada umur.</p>
+  </div>
+</section>
+
+<section id="data" class="panel">
+  <h2 class="reveal">Hasil yang bisa diperiksa.</h2>
+  <div class="bento">
+    <article class="card a reveal"><small>Akurasi data uji</small><strong data-count="97.5">0</strong><em>%</em><p>Rata-rata validasi silang 96,5% (92,5–100%).</p></article>
+    <article class="card b reveal"><small>Confusion matrix (80 pasien)</small>
+      <div class="cm"><span></span><span>Prediksi sehat</span><span>Prediksi CKD</span>
+        <span>Asli sehat</span><b class="ok">30</b><b>0</b><span>Asli CKD</span><b class="no">2</b><b class="ok">48</b></div>
+    </article>
+    <article class="card c reveal"><small>Akurasi jika hanya 1 fitur (data latih)</small>
+      <ul class="bars">
+        <li style="--w:91.6%">Hemoglobin <b>91,6</b></li><li style="--w:89.1%">PCV <b>89,1</b></li>
+        <li style="--w:85.9%">Sel darah merah <b>85,9</b></li><li style="--w:79.7%">Kreatinin <b>79,7</b></li>
+        <li style="--w:59.7%">Umur <b>59,7</b></li></ul>
+    </article>
+    <article class="card d reveal"><h3>Jujur soal keterbatasan.</h3><p>Model hampir selalu yakin di atas 99%, termasuk saat salah. Datanya hanya 400 pasien.</p></article>
+    <article class="card e reveal"><strong>250<span> : </span>150</strong><p>pasien CKD dan bukan CKD dalam dataset</p></article>
+  </div>
+</section>
+
+<section id="prediksi" class="panel">
+  <h2 class="reveal">Coba prediksi.</h2>
+  <p class="lead reveal">Isi data pasien atau pilih contoh. Kolom kosong diisi nilai tengah data latih, sehingga hasilnya kurang dapat diandalkan.</p>
+  <div class="presets">
+    <button type="button" class="pill ghost" data-preset="a">Pasien A: muda, lab buruk</button>
+    <button type="button" class="pill ghost" data-preset="b">Pasien B: tua, lab normal</button>
+    <button type="button" class="pill ghost" data-preset="c">Kasus model keliru</button>
+    <button type="button" class="pill ghost" data-preset="">Kosongkan</button>
+  </div>
+  <div class="work">
+    <form id="form" novalidate></form>
+    <aside id="result" aria-live="polite">
+      <small>Hasil prediksi</small>
+      <h3 id="verdict">Menunggu data</h3>
+      <div class="meter"><i id="fill"></i></div>
+      <div class="pct"><span>Bukan CKD <b id="p0">–</b></span><span>CKD <b id="p1">–</b></span></div>
+      <p id="note">Tekan tombol prediksi setelah mengisi data.</p>
+      <ul id="why"></ul>
+      <button form="form" type="submit" class="pill green">Prediksi sekarang</button>
+    </aside>
+  </div>
+</section>
+
+<section id="akhir" class="scene end">
+  <div class="word reveal">nefro<span>sense</span></div>
+  <p>Simulasi tugas kuliah, <b>bukan alat diagnosis</b>. Periksakan diri ke dokter untuk hasil yang sebenarnya.</p>
+  <p class="who">Tugas Akhir Pertemuan 12 Pembelajaran Mesin · Rizki Hasan Fauzi · 301240071 · Teknik Informatika · UNIBBA</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

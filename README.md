@@ -27,6 +27,7 @@ Buka http://localhost:8000. Jangan membuka `index.html` langsung (klik dua kali)
 2. Vercel → Add New → Project → pilih repositorinya.
 3. **Root Directory: `web`** (wajib). Framework Preset: **Other**. Build Command dikosongkan.
 4. Deploy, lalu coba tombol "Pasien A" dan "Prediksi sekarang".
+https://nefro-sense.vercel.app/ 
 
 File yang dibutuhkan Vercel sudah ada: `vercel.json`, `api/predict.py`, `api/model.json`.
 
